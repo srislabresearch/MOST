@@ -402,17 +402,24 @@ a:hover {
 }
 
 .sponsor-logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 88px;
-  height: 34px;
-  padding: 0 8px;
-  border: 1px solid #bbb;
-  color: #333;
-  background: #f7f7f7;
-  font-size: 12px;
-  font-weight: 800;
+  flex: 0 1 calc((100% - 48px) / 3);
+  max-width: 280px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.sponsor-logo img {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: 65px;
+  object-fit: contain;
 }
 
 
