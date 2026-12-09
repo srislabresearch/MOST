@@ -388,38 +388,49 @@ a:hover {
 
 .sponsors {
   margin-top: 28px;
-  padding-top: 10px;
+  padding: 12px 0 15px;
   border-top: 1px solid #aaa;
-  font-size: 13px;
+  text-align: center;
+}
+
+.sponsors p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .sponsor-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 10px;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
 }
 
-.sponsor-logo {
+.sponsors .sponsor-logo,
+.sponsors .sponsor-logo:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 1 calc((100% - 48px) / 3);
-  max-width: 280px;
+  flex: 0 1 30%;
   min-width: 0;
   height: auto;
   padding: 0;
-  border: none;
-  background: transparent;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-decoration: none;
 }
 
-.sponsor-logo img {
+.sponsors .sponsor-logo img {
   display: block;
   width: 100%;
   max-width: 230px;
   height: 65px;
   object-fit: contain;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
 
