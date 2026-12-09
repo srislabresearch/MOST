@@ -534,7 +534,47 @@ a:hover {
   }
 }
 
+/* SPONSORS */
 
+.sponsors {
+  margin-top: 28px;
+  padding: 12px 0 20px;
+  border-top: 1px solid #aaa;
+  text-align: center;
+}
+
+.sponsors p {
+  margin: 0 0 15px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sponsor-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 24px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sponsor-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 calc((100% - 48px) / 3);
+  max-width: 280px;
+  min-width: 0;
+}
+
+.sponsor-logo img {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: 65px;
+  object-fit: contain;
+}
 
 
 /* SMALL MOBILE DEVICES */
@@ -585,5 +625,21 @@ a:hover {
   .rate-table th,
   .rate-table td {
     padding: 5px;
+  }
+
+  .sponsor-row {
+  gap: 15px;
+  }
+
+  .sponsor-logo {
+  flex: 0 1 45%;
+  }
+
+  .sponsor-logo img {
+  height: 45px;
+  }
+
+  .sponsors p {
+  font-size: 14px;
   }
 }
