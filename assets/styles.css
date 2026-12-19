@@ -785,6 +785,39 @@ a:hover {
   justify-content: center;
 }
 
+/* HTML-ONLY ORGANIZERS DROPDOWN */
+
+.top-nav:has(.organizers-dropdown) {
+  overflow: visible;
+}
+
+.top-nav:has(.organizers-dropdown) > ul {
+  flex-wrap: wrap;
+}
+
+.organizers-dropdown {
+  position: relative;
+}
+
+.organizers-dropdown summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.organizers-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.organizers-dropdown[open] .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.organizers-dropdown > .organizers-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
 @media (max-width: 760px) {
   .committee-layout .committee-columns {
     column-count: 1;
