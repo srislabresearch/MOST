@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Organizing Committee | IEEE MOST 2027</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+      /* Keep the original navigation; the dropdown lives outside its scroll area. */
+      .top-nav, .top-nav > ul { overflow-y: hidden; }
+      .top-nav .organizers-nav-item { position: relative; }
+      .top-nav .organizers-toggle { white-space: nowrap; }
+      .top-nav .dropdown-arrow {
+        display: inline-block;
+        font-size: 0.85em;
+        margin-left: 3px;
+      }
+      .top-nav .organizers-toggle[aria-expanded="true"] .dropdown-arrow {
+        transform: rotate(180deg);
+      }
+      .organizers-menu {
+        position: fixed;
+        z-index: 10000;
+        box-sizing: border-box;
+        width: max-content;
+        min-width: min(220px, calc(100vw - 16px));
+        max-width: calc(100vw - 16px);
+        padding: 4px 0;
+        background: #fff;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      }
+      .organizers-menu[hidden] { display: none !important; }
+      .organizers-menu > a {
+        display: block;
+        padding: 12px 16px;
+        color: #222;
+        background: #fff;
+        font-weight: normal;
+        line-height: 1.4;
+        text-align: left;
+        text-decoration: none;
+        text-transform: none;
+      }
+      .organizers-menu > a:hover,
+      .organizers-menu > a:focus-visible,
+      .organizers-menu > a[aria-current="page"] {
+        background: #edf3f8;
+      }
+
+      /* Use the full content width for both committee columns. */
+      .layout.committee-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .committee-layout > .main-content {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      .committee-columns {
+        column-count: 2;
+        column-gap: clamp(24px, 4vw, 64px);
+        column-fill: balance;
+        overflow-wrap: anywhere;
+      }
+      .committee-columns > .committee-section,
+      .committee-columns > p {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .committee-columns > .committee-section {
+        display: flow-root;
+        margin-bottom: 16px;
+      }
+      .program-members > p:first-child { margin-top: 0; }
+      .committee-layout .sponsors {
+        display: block;
+        clear: both;
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+        margin-top: 30px;
+        text-align: center;
+      }
+      .committee-layout .sponsor-row {
+        justify-content: center;
+      }
+      @media (max-width: 760px) {
+        .committee-columns { column-count: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="logo-row">
+          <a class="most-logo-link" href="index.html" aria-label="IEEE MOST home">
+            <img class="most-logo-img" src="assets/most-logo.png" alt="MOST">
+          </a>
+          <a class="ieee-logo-link" href="https://www.ieee.org/" aria-label="IEEE">
+            <img class="ieee-logo-img" src="assets/ieee-logo.png" alt="IEEE">
+          </a>
+        </div>
+        <p class="conference-title">The Fifth IEEE International Conference on Mobility: Operations, Services, and Technologies</p>
+        <div class="conference-meta-row">
+          <p class="conference-meta"><span>April 4 - 7, 2027, Pomona, California</span></p>
+          <p class="social-link">Join us on <a class="linkedin-logo-link" href="https://www.linkedin.com/company/ieee-most/?viewAsMember=true" aria-label="IEEE MOST LinkedIn"><img class="linkedin-logo-img" src="assets/linkedin.png" alt="LinkedIn"></a></p>
+        </div>
+      </header>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="program.html">PROGRAM</a></li>
+          <li><a href="keynote.html">KEYNOTE/PANEL</a></li>
+          <li class="organizers-nav-item">
+            <a href="organizers.html" class="organizers-toggle" role="button"
+               aria-expanded="false" aria-controls="organizers-menu">
+              ORGANIZERS <span class="dropdown-arrow" aria-hidden="true">▾</span>
+            </a>
+          </li>
+          <li><a href="call-for-papers.html">CFP</a></li>
+          <li><a href="submission.html">SUBMISSION</a></li>
+          <li><a href="venue.html">VENUE</a></li>
+          <li><a href="travelgrant.html">TRAVEL GRANT</a></li>
+          <li><a href="registration.html">REGISTRATION</a></li>
+          <li><a href="poster.html">POSTER/DEMO</a></li>
+          <li><a href="workshop.html">WORKSHOP</a></li>
+        </ul>
+      </nav>
+
+      <img class="banner" src="assets/Pomona_CA.png" alt="Cal Poly Pomona">
+
+      <div class="layout committee-layout">
+        <main class="main-content">
+          <h2>Organizing Committee</h2>
+          <div class="committee-columns organizing-members">
+          <section class="committee-section">
+            <h3>General Chairs</h3>
+            <p><a href="https://samueli.ucla.edu/people/jiaqi-ma/" target="_blank" rel="noopener noreferrer"> Jiaqi Ma</a>, UCLA</p>
+            <p><a href="https://www.cpp.edu/faculty/yunshengwang/" target="_blank" rel="noopener noreferrer">Yunsheng Wang</a>, Cal Poly Pomona</p>
+          </section>
+          
+          <section class="committee-section">
+            <h3>Program Chairs</h3>
+            <p><a href="https://ziranw.github.io/" target="_blank" rel="noopener noreferrer">Ziran Wang</a>, Purdue University</p>
+            <p><a href="https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/zhu-qi.html" target="_blank" rel="noopener noreferrer">Qi Zhu</a>, Northwestern University</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Finance Chair</h3>
+            <p><a href="https://profiles.howard.edu/jiang-li" target="_blank" rel="noopener noreferrer">Jiang Li</a>, Howard University</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Local Chairs</h3>
+            <p><a href="https://www.cpp.edu/faculty/ftang/research.shtml" target="_blank" rel="noopener noreferrer">Daisy Tang</a>, Cal Poly Pomona, USA</p>
+            <p><a href="https://walzimmer.github.io/" target="_blank" rel="noopener noreferrer">Walter Zimmer</a>, UCLA, USA</p>
+          </section>
+
+
+          <section class="committee-section">
+            <h3>Registration Chair</h3>
+            <p><a href="https://sidilu.org/" target="_blank" rel="noopener noreferrer">Sidi Lu</a>, William & Mary, USA</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Workshop Chairs</h3>
+            <p><a href="https://www.scu.edu/engineering/faculty/liu-yuhong/" target="_blank" rel="noopener noreferrer">Yuhong Liu</a>, Santa Clara University, USA</p>
+            <p><a href="https://www.cpp.edu/faculty/tingtingchen/index.shtml" target="_blank" rel="noopener noreferrer">Tingting Chen</a>, Cal Poly Pomona, USA</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Poster/Demo Chairs</h3>
+            <p><a href="https://hangqiu.github.io/" target="_blank" rel="noopener noreferrer">Hang Qiu</a>, UC Riverside, USA</p>
+            <p><a href="https://www.cpp.edu/faculty/mihusain/" target="_blank" rel="noopener noreferrer">Mohammad Husain</a>, Cal Poly Pomona, USA</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Publication Chair</h3>
+            <p><a href="https://liangkai.org/" target="_blank" rel="noopener noreferrer">Liangkai Liu</a>, Texas Tech University, USA</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Publicity Chairs</h3>
+            <p><a href="https://cancui19.github.io/" target="_blank" rel="noopener noreferrer">Can Cui</a>, Bosch Center for AI</p>
+            <p><a href="https://www.unibw.de/home-en/appointment-of-professors/prof-bassam-alrifaee" target="_blank" rel="noopener noreferrer">Bassam Alrifaee</a>, Universität der Bundeswehr München</p>
+            <p><a href="https://xuyin218.github.io/" target="_blank" rel="noopener noreferrer">Yin Xu</a>, University of Science and Technology of China</p>
+          </section>
+
+          <section class="committee-section">
+            <h3>Steering Committee</h3>
+            <p><a href="https://www.weisongshi.org/" target="_blank" rel="noopener noreferrer">Weisong Shi (Co-Chair)</a>, University of Delaware, USA</p>
+            <p><a href="https://vtsociety.org/contact/oleg-gusikhin" target="_blank" rel="noopener noreferrer">Oleg Gusikhin (Co-Chair)</a>, Ford Motor Company, USA</p>
+            <p><a href="https://www.maynoothuniversity.ie/faculty-social-sciences/our-people/markus-helfert" target="_blank" rel="noopener noreferrer">Markus Helfert</a>, Maynooth University, Ireland</p>
+            <p><a href="https://shinpeikato.com/" target="_blank" rel="noopener noreferrer">Shinpei Kato</a>, Tier-IV and Autoware Foundation, Japan</p>
+            <p><a href="https://sanjayranka.com/" target="_blank" rel="noopener noreferrer">Sanjay Ranka</a>, University of Florida, USA</p>
+            <p>Nicolas Montes Sanchez, Cardenal Herrera University, Spain</p>
+            <p><a href="https://www.sae.org/about/leadership/reuben-sarkar" target="_blank" rel="noopener noreferrer">Reuben Sarkar</a>, SAE International</p>
+            <p><a href="https://comersha.github.io/" target="_blank" rel="noopener noreferrer">Kewei Sha</a>, University of North Texas, USA</p>
+            <p><a href="https://www.hh.se/english/information-english/search-staff.html?person=33652B89-10D0-4FC4-AA8C-34A3829A75D9" target="_blank" rel="noopener noreferrer">Alexey Vinel</a>, Halmstad University, Sweden</p>
+            <p><a href="https://faculty.engineering.ucdavis.edu/jzhang/" target="_blank" rel="noopener noreferrer">Junshan Zhang</a>, University of California at Davis, USA</p>
+          </section>
+
+          </div>
+
+          <footer class="sponsors">
+            <p class="sponsor-title">Conference Sponsorship</p>
+          
+            <div class="sponsor-row">
+          
+              <a class="sponsor-logo"
+                 href="https://ieee-itss.org/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <img src="assets/IEEE-ITSS.webp"
+                     alt="IEEE Intelligent Transportation Systems Society">
+              </a>
+          
+              <a class="sponsor-logo"
+                 href="https://www.computer.org/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <img src="assets/IEEE_Computer.png"
+                     alt="IEEE Computer Society">
+              </a>
+          
+            </div>
+          </footer>
+            
+        </main>
+      </div>
+    </div>
+    <div class="organizers-menu" id="organizers-menu" hidden>
+      <a href="organizers.html" aria-current="page">Organizing Committee</a>
+      <a href="program-committee.html">Program Committee</a>
+    </div>
+    <script>
+      (() => {
+        const trigger = document.querySelector('.organizers-toggle');
+        const menu = document.getElementById('organizers-menu');
+        const links = [...menu.querySelectorAll('a')];
+
+        // Fixed positioning keeps the menu out of the navigation's scrollable area.
+        function positionMenu() {
+          if (menu.hidden) return;
+          const rect = trigger.getBoundingClientRect();
+          const navRect = trigger.closest('.top-nav').getBoundingClientRect();
+          if (rect.bottom <= 0 || rect.top >= window.innerHeight ||
+              rect.right <= Math.max(0, navRect.left) ||
+              rect.left >= Math.min(window.innerWidth, navRect.right)) {
+            setOpen(false);
+            return;
+          }
+
+          const width = menu.offsetWidth;
+          const height = menu.offsetHeight;
+          const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+          let top = rect.bottom;
+          if (top + height > window.innerHeight - 8 && rect.top >= height + 8) {
+            top = rect.top - height;
+          }
+          menu.style.left = left + 'px';
+          menu.style.top = Math.max(0, top) + 'px';
+        }
+
+        function setOpen(open, focusFirst = false) {
+          menu.hidden = !open;
+          trigger.setAttribute('aria-expanded', String(open));
+          if (open) {
+            positionMenu();
+            if (focusFirst && !menu.hidden) {
+              links[0].focus({ preventScroll: true });
+            }
+          }
+        }
+
+        trigger.addEventListener('click', event => {
+          event.preventDefault();
+          setOpen(menu.hidden, event.detail === 0);
+        });
+
+        trigger.addEventListener('keydown', event => {
+          if (event.key === ' ' || event.key === 'ArrowDown') {
+            event.preventDefault();
+            setOpen(event.key === 'ArrowDown' || menu.hidden, true);
+          } else if (event.key === 'Tab' && !event.shiftKey && !menu.hidden) {
+            event.preventDefault();
+            links[0].focus({ preventScroll: true });
+          }
+        });
+
+        menu.addEventListener('keydown', event => {
+          if (event.key === 'Tab' && event.shiftKey && event.target === links[0]) {
+            event.preventDefault();
+            trigger.focus({ preventScroll: true });
+          } else if (event.key === 'Tab' && !event.shiftKey &&
+                     event.target === links[links.length - 1]) {
+            event.preventDefault();
+            setOpen(false);
+            const next = trigger.closest('li').nextElementSibling?.querySelector('a');
+            (next || trigger).focus({ preventScroll: true });
+          }
+        });
+
+        document.addEventListener('click', event => {
+          if (!trigger.contains(event.target) && !menu.contains(event.target)) {
+            setOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !menu.hidden) {
+            setOpen(false);
+            trigger.focus({ preventScroll: true });
+          }
+        });
+
+        document.addEventListener('focusin', event => {
+          if (!trigger.contains(event.target) && !menu.contains(event.target)) {
+            setOpen(false);
+          }
+        });
+
+        // Reposition without shifting or scrolling the page.
+        window.addEventListener('resize', positionMenu);
+        window.addEventListener('scroll', positionMenu, true);
+      })();
+    </script>
+  </body>
+</html>
