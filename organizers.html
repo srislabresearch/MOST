@@ -6,6 +6,7 @@
     <title>Organizing Committee | IEEE MOST 2027</title>
     <link rel="stylesheet" href="assets/styles.css">
   </head>
+
   <body>
     <div class="page">
       <header class="site-header">
@@ -17,10 +18,18 @@
             <img class="ieee-logo-img" src="assets/ieee-logo.png" alt="IEEE">
           </a>
         </div>
+
         <p class="conference-title">The Fifth IEEE International Conference on Mobility: Operations, Services, and Technologies</p>
+
         <div class="conference-meta-row">
-          <p class="conference-meta"><span>April 4 - 7, 2027, Pomona, California</span></p>
-          <p class="social-link">Join us on <a class="linkedin-logo-link" href="https://www.linkedin.com/company/ieee-most/?viewAsMember=true" aria-label="IEEE MOST LinkedIn"><img class="linkedin-logo-img" src="assets/linkedin.png" alt="LinkedIn"></a></p>
+          <p class="conference-meta">
+            <span>April 4 - 7, 2027, Pomona, California</span>
+          </p>
+          <p class="social-link">Join us on
+            <a class="linkedin-logo-link" href="https://www.linkedin.com/company/ieee-most/?viewAsMember=true" aria-label="IEEE MOST LinkedIn">
+              <img class="linkedin-logo-img" src="assets/linkedin.png" alt="LinkedIn">
+            </a>
+          </p>
         </div>
       </header>
 
@@ -29,12 +38,20 @@
           <li><a href="index.html">HOME</a></li>
           <li><a href="program.html">PROGRAM</a></li>
           <li><a href="keynote.html">KEYNOTE/PANEL</a></li>
+
           <li class="organizers-nav-item">
-            <a href="organizers.html" class="organizers-toggle" role="button"
-               aria-expanded="false" aria-controls="organizers-menu">
-              ORGANIZERS <span class="dropdown-arrow" aria-hidden="true">▾</span>
-            </a>
+            <details class="organizers-dropdown">
+              <summary class="nav-label">
+                ORGANIZERS <span class="dropdown-arrow" aria-hidden="true">▾</span>
+              </summary>
+
+              <div class="organizers-menu">
+                <a href="organizers.html" aria-current="page">Organizing Committee</a>
+                <a href="program-committee.html">Program Committee</a>
+              </div>
+            </details>
           </li>
+
           <li><a href="call-for-papers.html">CFP</a></li>
           <li><a href="submission.html">SUBMISSION</a></li>
           <li><a href="venue.html">VENUE</a></li>
@@ -49,13 +66,14 @@
 
       <div class="layout committee-layout">
         <main class="main-content">
+
           <h2>Organizing Committee</h2>
 
           <div class="committee-columns organizing-members">
 
             <section class="committee-section">
               <h3>General Chairs</h3>
-              <p><a href="https://samueli.ucla.edu/people/jiaqi-ma/" target="_blank" rel="noopener noreferrer"> Jiaqi Ma</a>, UCLA</p>
+              <p><a href="https://samueli.ucla.edu/people/jiaqi-ma/" target="_blank" rel="noopener noreferrer">Jiaqi Ma</a>, UCLA</p>
               <p><a href="https://www.cpp.edu/faculty/yunshengwang/" target="_blank" rel="noopener noreferrer">Yunsheng Wang</a>, Cal Poly Pomona</p>
             </section>
 
@@ -148,112 +166,5 @@
         </main>
       </div>
     </div>
-
-    <div class="organizers-menu" id="organizers-menu" hidden>
-      <a href="organizers.html" aria-current="page">Organizing Committee</a>
-      <a href="program-committee.html">Program Committee</a>
-    </div>
-
-    <script>
-      (() => {
-        const trigger = document.querySelector('.organizers-toggle');
-        const menu = document.getElementById('organizers-menu');
-        const links = [...menu.querySelectorAll('a')];
-
-        // Fixed positioning keeps the menu out of the navigation's scrollable area.
-        function positionMenu() {
-          if (menu.hidden) return;
-
-          const rect = trigger.getBoundingClientRect();
-          const navRect = trigger.closest('.top-nav').getBoundingClientRect();
-
-          if (rect.bottom <= 0 || rect.top >= window.innerHeight ||
-              rect.right <= Math.max(0, navRect.left) ||
-              rect.left >= Math.min(window.innerWidth, navRect.right)) {
-            setOpen(false);
-            return;
-          }
-
-          const width = menu.offsetWidth;
-          const height = menu.offsetHeight;
-          const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-
-          let top = rect.bottom;
-
-          if (top + height > window.innerHeight - 8 && rect.top >= height + 8) {
-            top = rect.top - height;
-          }
-
-          menu.style.left = left + 'px';
-          menu.style.top = Math.max(0, top) + 'px';
-        }
-
-        function setOpen(open, focusFirst = false) {
-          menu.hidden = !open;
-          trigger.setAttribute('aria-expanded', String(open));
-
-          if (open) {
-            positionMenu();
-
-            if (focusFirst && !menu.hidden) {
-              links[0].focus({ preventScroll: true });
-            }
-          }
-        }
-
-        trigger.addEventListener('click', event => {
-          event.preventDefault();
-          setOpen(menu.hidden, event.detail === 0);
-        });
-
-        trigger.addEventListener('keydown', event => {
-          if (event.key === ' ' || event.key === 'ArrowDown') {
-            event.preventDefault();
-            setOpen(event.key === 'ArrowDown' || menu.hidden, true);
-          } else if (event.key === 'Tab' && !event.shiftKey && !menu.hidden) {
-            event.preventDefault();
-            links[0].focus({ preventScroll: true });
-          }
-        });
-
-        menu.addEventListener('keydown', event => {
-          if (event.key === 'Tab' && event.shiftKey && event.target === links[0]) {
-            event.preventDefault();
-            trigger.focus({ preventScroll: true });
-          } else if (event.key === 'Tab' && !event.shiftKey &&
-                     event.target === links[links.length - 1]) {
-            event.preventDefault();
-            setOpen(false);
-
-            const next = trigger.closest('li').nextElementSibling?.querySelector('a');
-            (next || trigger).focus({ preventScroll: true });
-          }
-        });
-
-        document.addEventListener('click', event => {
-          if (!trigger.contains(event.target) && !menu.contains(event.target)) {
-            setOpen(false);
-          }
-        });
-
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && !menu.hidden) {
-            setOpen(false);
-            trigger.focus({ preventScroll: true });
-          }
-        });
-
-        document.addEventListener('focusin', event => {
-          if (!trigger.contains(event.target) && !menu.contains(event.target)) {
-            setOpen(false);
-          }
-        });
-
-        // Reposition without shifting or scrolling the page.
-        window.addEventListener('resize', positionMenu);
-        window.addEventListener('scroll', positionMenu, true);
-      })();
-    </script>
-
   </body>
 </html>
