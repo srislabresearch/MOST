@@ -1,0 +1,790 @@
+/* GLOBAL RESET AND BASE STYLES */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #e9e9e9;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: #0b28ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* MAIN PAGE CONTAINER */
+
+.page {
+  width: min(980px, calc(100% - 24px));
+  margin: 22px auto 0;
+  padding: 10px;
+  background: #fff;
+  overflow: visible;
+}
+
+
+/* HEADER */
+
+.site-header {
+  padding: 6px 4px 0;
+}
+
+.logo-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.most-logo-link,
+.ieee-logo-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.most-logo-img {
+  width: 160px;
+  height: auto;
+}
+
+.ieee-logo-img {
+  width: 150px;
+  height: auto;
+}
+
+.conference-title {
+  margin: 6px 0 0;
+  color: #5d78aa;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.conference-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 12px 0 14px;
+}
+
+.conference-meta,
+.social-link {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.conference-meta span {
+  color: #333;
+  font-weight: 700;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.linkedin-logo-link {
+  display: inline-flex;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.linkedin-logo-img {
+  width: 22px;
+  height: 22px;
+}
+
+
+
+/* TOP NAVIGATION */
+
+.top-nav {
+  margin-top: 3px;
+  background: #5779ad;
+  overflow-x: auto;
+}
+
+.top-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-nav li {
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.top-nav a,
+.top-nav .nav-label {
+  display: block;
+  padding: 10px 1px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+  background: #46699d;
+  text-decoration: none;
+}
+
+  
+
+
+/* HERO BANNER */
+
+.banner {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* MAIN PAGE LAYOUT */
+
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  padding-top: 24px;
+}
+
+.layout:has(> .sidebar) {
+  grid-template-columns: minmax(0, 1fr) 250px;
+}
+
+.layout:not(:has(> .sidebar)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout:not(:has(> .sidebar)) .main-content {
+  width: 100%;
+  padding-right: 0;
+}
+
+.main-content {
+  width: auto;
+  min-width: 0;
+  padding-right: 2px;
+}
+
+
+/* TABLE */
+
+
+.timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #d3d9df;
+}
+
+.timeline-table th,
+.timeline-table td {
+    border: 1px solid #d3d9df;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+.timeline-table th {
+    background-color: #f2f5f8;
+    font-weight: 600;
+}
+
+
+
+
+/* MAIN TEXT */
+
+.main-content p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.48;
+  text-align: justify;
+}
+
+.main-content h2,
+.sidebar h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  background: #5678ad;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.main-content h2 {
+  display: inline-block;
+  min-width: 150px;
+  padding: 5px 9px;
+}
+
+.main-content h3 {
+  margin: 22px 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.main-content ul {
+  margin: 0 0 20px 22px;
+  padding: 0;
+}
+
+.main-content li {
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.side-box {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.sidebar h2 {
+  width: 100%;
+  padding: 5px 7px;
+  font-size: 14px;
+}
+
+.side-box p {
+  margin: 0 0 7px;
+}
+
+.side-box strong {
+  font-weight: 800;
+}
+
+.dates strong {
+  color: #0b28ff;
+}
+
+.old-date {
+  color: #000;
+  text-decoration: line-through;
+}
+
+
+/* TABLES */
+
+.program-table,
+.rate-table {
+  width: 100%;
+  margin: 10px 0 22px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.program-table th,
+.program-table td,
+.rate-table th,
+.rate-table td {
+  padding: 7px;
+  border: 1px solid #999;
+  text-align: left;
+  vertical-align: top;
+}
+
+.program-table th,
+.rate-table th {
+  background: #e8eef7;
+}
+
+
+/* ORGANIZERS PAGE */
+
+/*
+  The organizer sections automatically appear in two columns.
+  No sidebar is required on the organizers page.
+*/
+
+.main-content:has(> .committee-section) {
+  column-count: 2;
+  column-gap: 30px;
+  column-fill: balance;
+}
+
+.committee-section {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  vertical-align: top;
+}
+
+.committee-section h3 {
+  margin: 0 0 1px;
+  padding: 0;
+  border: 0;
+  color: #222;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.committee-section p {
+  margin: 0 0 1px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+
+/* SPONSORS */
+
+.sponsors {
+  margin-top: 28px;
+  padding: 12px 0 15px;
+  border-top: 1px solid #aaa;
+  text-align: center;
+}
+
+.sponsors p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  width: 100%;
+}
+
+.sponsor-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.sponsors .sponsor-logo,
+.sponsors .sponsor-logo:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 30%;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+
+.sponsors .sponsor-logo img {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: 65px;
+  object-fit: contain;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+
+/* TABLET LAYOUT */
+
+@media (max-width: 900px) {
+  .page {
+    width: min(980px, calc(100% - 20px));
+  }
+
+  .conference-title {
+    font-size: 19px;
+    white-space: normal;
+  }
+
+  .layout {
+    gap: 20px;
+  }
+
+  .layout:has(> .sidebar) {
+    grid-template-columns: minmax(0, 1fr) 205px;
+  }
+
+  .layout:not(:has(> .sidebar)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .banner {
+    height: 260px;
+  }
+
+  .main-content:has(> .committee-section) {
+    column-gap: 32px;
+  }
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 720px) {
+  .page {
+    width: calc(100% - 16px);
+    margin-top: 8px;
+    padding: 8px;
+  }
+
+  .layout,
+  .layout:has(> .sidebar),
+  .layout:not(:has(> .sidebar)) {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .main-content {
+    padding-right: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .logo-row {
+    align-items: center;
+    gap: 14px;
+  }
+
+  .conference-title {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .conference-meta-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .social-link {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .most-logo-img {
+    width: 128px;
+  }
+
+  .ieee-logo-img {
+    width: 118px;
+  }
+
+  .top-nav ul {
+    align-items: stretch;
+  }
+
+  .top-nav a,
+  .top-nav .nav-label {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .banner {
+    height: 220px;
+  }
+
+  .main-content p {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .main-content:has(> .committee-section) {
+    column-count: 1;
+  }
+
+  .committee-section {
+    margin-bottom: 20px;
+  }
+}
+
+/* SPONSORS */
+
+.sponsors {
+  margin-top: 28px;
+  padding: 12px 0 20px;
+  border-top: 1px solid #aaa;
+  text-align: center;
+}
+
+.sponsors p {
+  margin: 0 0 15px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sponsor-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 24px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sponsor-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 calc((100% - 48px) / 3);
+  max-width: 280px;
+  min-width: 0;
+}
+
+.sponsor-logo img {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: 65px;
+  object-fit: contain;
+}
+
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 480px) {
+  .logo-row {
+    gap: 10px;
+  }
+
+  .most-logo-img {
+    width: 110px;
+  }
+
+  .ieee-logo-img {
+    width: 102px;
+  }
+
+  .conference-title {
+    font-size: 16px;
+  }
+
+  .conference-meta,
+  .social-link {
+    font-size: 13px;
+  }
+
+  .banner {
+    height: 185px;
+  }
+
+  .top-nav ul {
+    display: block;
+  }
+
+  .top-nav a,
+  .top-nav .nav-label {
+    width: 100%;
+    padding: 8px 10px;
+  }
+
+  .program-table,
+  .rate-table {
+    font-size: 12px;
+  }
+
+  .program-table th,
+  .program-table td,
+  .rate-table th,
+  .rate-table td {
+    padding: 5px;
+  }
+
+  .sponsor-row {
+    gap: 15px;
+  }
+
+  .sponsor-logo {
+    flex: 0 1 45%;
+  }
+
+  .sponsor-logo img {
+    height: 45px;
+  }
+
+  .sponsors p {
+    font-size: 14px;
+  }
+}
+
+
+/* ORGANIZERS DROPDOWN (FLOATING OVER THE PAGE) */
+
+/* Preserve the existing horizontal navigation behavior on smaller screens. */
+.top-nav:has(.organizers-nav-item) {
+  overflow-y: hidden;
+}
+
+.top-nav .organizers-nav-item {
+  position: relative;
+}
+
+.top-nav .organizers-toggle {
+  white-space: nowrap;
+}
+
+.top-nav .dropdown-arrow {
+  display: inline-block;
+  font-size: 0.85em;
+  margin-left: 3px;
+}
+
+.top-nav .organizers-toggle[aria-expanded="true"] .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* The menu is outside the navigation container and positioned by JavaScript. */
+.organizers-menu {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(220px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  padding: 4px 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.organizers-menu[hidden] {
+  display: none !important;
+}
+
+.organizers-menu > a {
+  display: block;
+  padding: 12px 16px;
+  color: #222;
+  background: #fff;
+  font-weight: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.organizers-menu > a:hover,
+.organizers-menu > a:focus-visible,
+.organizers-menu > a[aria-current="page"] {
+  background: #edf3f8;
+}
+
+
+/* TWO-COLUMN COMMITTEE CONTENT AND FULL-WIDTH SPONSORSHIP */
+
+/* Override the older main-content column rule on the two revised pages only.
+   Keep the main element full-width; columns belong to the member list itself. */
+.layout.committee-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout.committee-layout > .main-content {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  column-count: 1;
+  column-gap: normal;
+}
+
+.committee-layout .committee-columns {
+  column-count: 2;
+  column-gap: clamp(24px, 4vw, 64px);
+  column-fill: balance;
+  overflow-wrap: anywhere;
+}
+
+.committee-layout .committee-columns > .committee-section,
+.committee-layout .committee-columns > p {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.committee-layout .committee-columns > .committee-section {
+  display: flow-root;
+  margin-bottom: 16px;
+}
+
+.committee-layout .program-members > p:first-child {
+  margin-top: 0;
+}
+
+.committee-layout .sponsors {
+  display: block;
+  clear: both;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.committee-layout .sponsor-row {
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .committee-layout .committee-columns {
+    column-count: 1;
+  }
+}
