@@ -818,6 +818,21 @@ a:hover {
   left: 0;
 }
 
+/* WORKSHOP LINK AND DROPDOWN ARROW */
+
+.top-nav .workshop-nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.top-nav .workshop-nav-item > a {
+  width: auto;
+}
+
+.top-nav .workshop-nav-item > .workshop-dropdown {
+  position: static;
+}
+
 @media (max-width: 760px) {
   .committee-layout .committee-columns {
     column-count: 1;
